@@ -86,3 +86,86 @@ for i in range(len(str)):
         max = count 
 print(max)
 ```
+
+# 4. Data Compression for Server Log Optimization
+
+```
+Sample Input 1
+
+xxxyyyzzzppqqqrrrss
+Sample Output 1
+
+srqpzyx
+Explanation 1
+
+The input string xxxyyyzzzppqqqrrrss is first compressed to sqrpzyx.
+The compressed string is then reversed to give srqpzyx.
+```
+
+# Code
+```
+s = input()
+
+a = ""
+
+for i in range(len(s)):
+    if i == 0 or s[i] != s[i-1]:
+        a += s[i]
+
+print(a[::-1])
+```
+
+# 5. Reversing Words 
+
+```
+Sample Input 0
+
+Hello world
+Sample Output 0
+
+world Hello
+Explanation 0
+
+The words "Hello" and "world" have been reversed to "world Hello".
+```
+
+# Code
+
+# Approach-1
+```
+s = input()
+
+words = []
+word = ""
+
+for ch in s:
+    if ch == ' ':
+        words.append(word)
+        word = ""
+    else:
+        word += ch
+
+words.append(word)
+
+for i in range(len(words)-1, -1, -1):
+    print(words[i], end=" ")
+```
+
+# Approach-2
+```
+s = input()
+
+word = ""
+result = ""
+
+for ch in s:
+    if ch != ' ':
+        word += ch
+    else:
+        result = word + " " + result
+        word = ""
+
+result = word + " " + result
+
+print(result.strip())
+```
