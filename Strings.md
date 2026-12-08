@@ -169,3 +169,177 @@ result = word + " " + result
 
 print(result.strip())
 ```
+
+# 6.Strings - Analyzing Sentence Complexity in Content Writing
+```
+Sample Input 
+qlewldoaa life ace by fantasy
+
+Sample Output 
+11
+
+Explanation 
+qlewldoaa: Hard (more consonants than vowels)
+life: Easy
+ace: Easy
+by: Hard (3 consecutive consonants)
+fantasy: Hard (more consonants than vowels)
+Calculating Difficulty Quotient:
+
+Difficulty quotient = (5 * 3) - (2 * 2) = 15 - 4 = 11
+```
+
+```
+s = input()
+
+hard = 0
+easy = 0
+
+words = s.split()
+
+for word in words:
+    v = 0
+    c = 0
+    count = 0
+
+    for ch in word:
+        if ch in "aeiou":
+            v += 1
+            count = 0
+        else:
+            c += 1
+            count += 1
+
+        if count == 3:
+            break
+
+    if c > v or count == 3:
+        hard += 1
+    else:
+        easy += 1
+
+result = (5 * hard) - (2 * easy)
+
+print(result)
+```
+## 7. Strings - Kindergarten Sentence Building
+```
+Sample Input 0
+
+Knowledge is the greatest gift
+Sample Output 0
+
+9
+```
+## code
+```
+  s = input()
+
+words = s.split()
+max_count = 0
+
+for word in words:
+    count = 0
+
+    for ch in word:
+        if ch.isalpha():
+            count += 1
+
+    if count > max_count:
+        max_count = count
+
+print(max_count)
+
+```
+## 8. Strings - Seat Allocation Check for Graduation Ceremony
+```
+Sample Input 0
+
+abcxyzgh
+Sample Output 0
+
+5
+Explanation 0
+
+In this input:
+
+Letters a, b, c, g, and h are correctly positioned at 1, 2, 3, 7, and 8 respectively.
+The rest of the letters are not in their correct positions.
+```
+## Code
+
+```
+s = input()
+
+count = 0
+
+for i in range(len(s)):
+    if s[i].lower() == chr(97 + i):
+        count += 1
+
+print(count)
+```
+
+## 9.Strings - Name Entry
+```
+Sample Input 0
+
+Lily
+Johnson
+Sample Output 0
+
+lily JOHNSON
+Explanation 0
+
+Here the First Name is "Lily" and Last Name is "Johnson". On converting first name in lower case we get "lily" and on converting last name in uppercase we get "JOHNSON". Therefore, "lily JOHNSON" is returned as the output.
+```
+## code
+
+```
+F = input()
+L = input()
+
+F = F.lower()
+L = L.upper()
+
+print(F, L)
+```
+## 10.Strings - Encode the message
+```
+Sample Input 1
+
+CleVer
+221
+Sample Output 1
+
+Cl
+Explanation 1
+
+Here the given string is “CleVer”, the ASCII sum of all the character is 67 + 108 + 101 + 86 + 101 + 114 = 577. Now we will remove the characters in the following manner.
+We will first remove the character ‘r’, and the sum will become 577 – 114 = 463.
+Next we will remove the character ‘e’ and the sum will become 463 – 101 = 362.
+Next we will remove the character ‘V’ and the sum will become 362 – 86 = 276
+Then we will remove the character ‘e’ and the sum will become 276 – 101 = 175, which is less than 221.
+Therefore, Cl is returned as the output.
+
+```
+## Code
+```
+s = input()
+n = int(input())
+
+total = 0
+
+for ch in s:
+    total += ord(ch)
+
+while total > n and len(s) > 0:
+    total -= ord(s[-1])
+    s = s[:-1]
+
+if total <= n:
+    print(s)
+else:
+    print("")
+```
+
